@@ -18,7 +18,7 @@ namespace GestionVentasApp.Services
         {
             return await _context.Clientes
                 .Include(c => c.Asesor)
-                .OrderBy(c => c.Nombre)
+                .OrderBy(c => c.CodigoUnico)
                 .Select(c => Proyectar(c))
                 .ToListAsync();
         }
@@ -114,7 +114,7 @@ namespace GestionVentasApp.Services
             }
 
             var resultado = await query
-                .OrderBy(c => c.Nombre)
+                .OrderBy(c => c.CodigoUnico)
                 .Select(c => Proyectar(c))
                 .ToListAsync();
 

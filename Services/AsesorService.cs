@@ -20,7 +20,7 @@ namespace GestionVentasApp.Services
         {
             return await _context.Asesores
                 .Include(a => a.JefeInmediato)
-                .OrderBy(a => a.Nombre)
+                .OrderBy(a => a.CodigoUnico)
                 .Select(a => Proyectar(a))
                 .ToListAsync();
         }
