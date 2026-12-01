@@ -30,6 +30,11 @@ namespace GestionVentasApp.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("Activo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
                     b.Property<string>("CodigoUnico")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -49,7 +54,8 @@ namespace GestionVentasApp.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CodigoUnico")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[Activo] = 1");
 
                     b.HasIndex("JefeInmediatoId");
 
@@ -63,6 +69,11 @@ namespace GestionVentasApp.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
 
                     b.Property<int?>("AsesorId")
                         .HasColumnType("int");
@@ -97,7 +108,8 @@ namespace GestionVentasApp.Migrations
                     b.HasIndex("AsesorId");
 
                     b.HasIndex("CodigoUnico")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[Activo] = 1");
 
                     b.ToTable("Clientes");
                 });

@@ -36,5 +36,8 @@ namespace GestionVentasApp.Models
 
         [ForeignKey(nameof(AsesorId))]
         public Asesor? Asesor { get; set; }
+
+        // Borrado lógico: "Eliminar" marca Activo=false en vez de borrar la fila.
+        public bool Activo { get; set; } = true;
     }
 }

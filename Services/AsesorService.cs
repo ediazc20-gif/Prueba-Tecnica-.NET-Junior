@@ -90,7 +90,7 @@ namespace GestionVentasApp.Services
             if (tieneClientes)
                 return (false, "No se puede eliminar: tiene clientes vinculados. Reasigne primero sus clientes.");
 
-            _context.Asesores.Remove(asesor);
+            asesor.Activo = false;
             await _context.SaveChangesAsync();
             return (true, "Asesor eliminado correctamente.");
         }

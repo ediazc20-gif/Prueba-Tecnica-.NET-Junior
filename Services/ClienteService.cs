@@ -84,7 +84,7 @@ namespace GestionVentasApp.Services
             if (cliente is null)
                 return (false, "El cliente no existe.");
 
-            _context.Clientes.Remove(cliente);
+            cliente.Activo = false;
             await _context.SaveChangesAsync();
             return (true, "Cliente eliminado correctamente.");
         }

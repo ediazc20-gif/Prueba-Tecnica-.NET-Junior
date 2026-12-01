@@ -30,5 +30,8 @@ namespace GestionVentasApp.Models
         public ICollection<Asesor> Subordinados { get; set; } = new List<Asesor>();
 
         public ICollection<Cliente> Clientes { get; set; } = new List<Cliente>();
+
+        // Borrado lógico: "Eliminar" marca Activo=false en vez de borrar la fila.
+        public bool Activo { get; set; } = true;
     }
 }
