@@ -102,7 +102,12 @@ namespace GestionVentasApp.Services
             if (codigoDuplicado)
                 return $"Ya existe un asesor con el código '{dto.CodigoUnico}'.";
 
-            if (dto.Nivel == NivelAsesor.AsesorNormal && dto.JefeInmediatoId.HasValue)
+            if (dto.Nivel == NivelAsesor.JefeDeGrupo)
+            {
+                if (dto.JefeInmediatoId.HasValue)
+                    return "Un asesor Nivel 1 (Jefe de Grupo) no puede tener jefe inmediato.";
+            }
+            else if (dto.JefeInmediatoId.HasValue)
             {
                 var jefe = await _context.Asesores.FirstOrDefaultAsync(a => a.Id == dto.JefeInmediatoId.Value);
                 if (jefe is null)
